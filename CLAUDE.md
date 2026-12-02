@@ -104,4 +104,4 @@ Tests run against `test/mockServer.ts`, a real local `node:http` server that rec
 
 ## Releasing
 
-`npm version <patch|minor|major>` followed by `git push --follow-tags`. The `v*.*.*` tag triggers `.github/workflows/release.yml`, which publishes to npm through trusted publishing (OIDC, no token) and creates a GitHub release. Tags that contain a `-` (e.g. `v0.2.0-beta.1`) are published under the `next` dist-tag and marked as prereleases.
+`npm run release-<patch|minor|major>` on an up-to-date `main`: `npm version`, then `git push --follow-tags`. `preversion` runs typecheck and tests first, so a failing state gets no commit and no tag. The `v*.*.*` tag triggers `.github/workflows/release.yml`, which publishes to npm through trusted publishing (OIDC, no token) and creates a GitHub release. Tags that contain a `-` (e.g. `v0.2.0-beta.1`) are published under the `next` dist-tag and marked as prereleases.
