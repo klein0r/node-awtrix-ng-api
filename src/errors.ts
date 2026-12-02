@@ -20,9 +20,12 @@ export type AwtrixErrorCode =
   | 'notFound'
   | 'methodNotAllowed'
   | 'scriptChanged'
+  /** 409: the scripts of this clock run on a script host (ESP32, 1.3.0+). */
+  | 'scriptsOnHost'
   | 'nameTaken'
   | 'gamepadsFull'
   | 'invalidPlayer'
+  /** 503: Wi-Fi scan while the setup hotspot is open; TC002 before 1.3.0 only. */
   | 'scanUnavailable'
   | 'notNewer'
   | 'updateBusy'

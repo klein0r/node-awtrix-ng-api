@@ -502,3 +502,35 @@ describe('files', () => {
     expect(mock.last.query.get('name')).toBe('mail.gif');
   });
 });
+
+describe('script host (ESP32, 1.3.0)', () => {
+  const paired = {
+    mode: 'remote',
+    host: 'raspberrypi.local:8301',
+    link: 'up',
+    offers: [{ name: 'raspberrypi', address: '192.168.1.5', port: 8300 }],
+  };
+
+  it('reads the status, with the key only on request', async () => {
+    mock.reply({ body: paired });
+    expect(await client.scripts.getHost()).toEqual(paired);
+    expectRequest('GET', '/api/v1/scripthost');
+    expect(mock.last.query.has('secrets')).toBe(false);
+
+    mock.reply({ body: { ...paired, key: 'ab'.repeat(32) } });
+    expect((await client.scripts.getHostWithSecrets()).key).toHaveLength(64);
+    expectRequest('GET', '/api/v1/scripthost');
+    expect(mock.last.query.get('secrets')).toBe('1');
+  });
+
+  it('surfaces scriptsOnHost for script reads on a paired clock', async () => {
+    mock.reply({ status: 409, body: { error: { code: 'scriptsOnHost', message: 'scripts run on the host' } } });
+    await expect(client.scripts.getConfig('Weather')).rejects.toMatchObject({ status: 409, code: 'scriptsOnHost' });
+  });
+
+  it('pairs through the system configuration', async () => {
+    mock.reply({ body: { scriptHost: 'raspberrypi.local:8301' } });
+    await client.system.update({ scriptHost: 'raspberrypi.local:8301', scriptHostKey: 'ab'.repeat(32) });
+    expectRequest('PUT', '/api/v1/system', { scriptHost: 'raspberrypi.local:8301', scriptHostKey: 'ab'.repeat(32) });
+  });
+});

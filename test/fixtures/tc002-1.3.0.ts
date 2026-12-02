@@ -1,12 +1,12 @@
 /**
- * Real responses of an Ulanzi TC002 running AWTRIX NG 1.2.3, recorded 2026-11-26
+ * Real responses of an Ulanzi TC002 running AWTRIX NG 1.3.0, recorded 2026-12-02
  * (network names, addresses and device IDs replaced). `satisfies` makes the typecheck fail
  * when the types drift from what the device sends, including unknown fields.
  */
 import type { Activation, AppInfo, AudioState, BuiltinAppConfig, Capabilities, DeviceState, DisplayState, GamepadState, MelodyList, Mp3List, MqttTlsState, OAuthList, SecretList, Settings, SpeechVoice, SystemConfig, VoiceState } from '../../src/index.js';
 
 export const device = {
-  "version": "1.2.3",
+  "version": "1.3.0",
   "uid": "a4cf120b3c7d",
   "boardType": "tc002",
   "soc": "armv7l",
@@ -14,10 +14,10 @@ export const device = {
   "ipAddress": "192.168.1.50",
   "macAddress": "A4:CF:12:0B:3C:7D",
   "hostname": "awtrixng-0b3c7d",
-  "wifiRssi": -42,
-  "uptimeSeconds": 657,
-  "freeHeapBytes": 15339520,
-  "minFreeHeapBytes": 15290368,
+  "wifiRssi": -31,
+  "uptimeSeconds": 246,
+  "freeHeapBytes": 15073280,
+  "minFreeHeapBytes": 15044608,
   "scriptingRunning": true,
   "scriptHeapPool": "system",
   "scriptHeapBudgetBytes": 4194304,
@@ -28,7 +28,7 @@ export const device = {
   "batteryVoltage": 0,
   "lowBattery": false,
   "matrixPower": true,
-  "currentApp": "plasma",
+  "currentApp": "Time",
   "indicators": [
     {
       "on": false,
@@ -81,7 +81,7 @@ export const device = {
   "usbPower": true,
   "update": {
     "state": "confirmed",
-    "release": "1.2.3-gbf0e70c14e1a-67a5711120f6",
+    "release": "1.3.0-g8137cee22bc1-b6a53828cb71",
     "error": ""
   }
 } satisfies DeviceState;
@@ -534,6 +534,7 @@ export const system = {
   "tempDecimals": 0,
   "debugMode": false,
   "scriptingEnabled": true,
+  "scriptHost": "",
   "mqttTls": false,
   "mqttTlsPin": ""
 } satisfies SystemConfig;
@@ -575,8 +576,8 @@ export const mp3 = {
     }
   ],
   "scripts": [],
-  "usedBytes": 75345,
-  "totalBytes": 6915665
+  "usedBytes": 75348,
+  "totalBytes": 6903380
 } satisfies Mp3List;
 
 export const melodies = {
@@ -590,8 +591,8 @@ export const melodies = {
       "valid": true
     }
   ],
-  "usedBytes": 75345,
-  "totalBytes": 6915665
+  "usedBytes": 75348,
+  "totalBytes": 6903380
 } satisfies MelodyList;
 
 export const gamepad = {
@@ -619,6 +620,7 @@ export const voice = {
     "enabled": true,
     "wakeWord": false,
     "wakeSensitivity": "normal",
+    "wakeCutoff": null,
     "assistant": "ha",
     "url": "http://192.168.1.10:8123",
     "pipeline": "",
@@ -691,7 +693,7 @@ export const oauth = {
 } satisfies OAuthList;
 
 export const speechVoice = {
-  "name": "Conny",
+  "name": "Lumi",
   "language": "en",
   "version": "1",
   "bytes": 1189344,
@@ -700,7 +702,7 @@ export const speechVoice = {
 } satisfies SpeechVoice;
 
 export const activation = {
-  "consent": null
+  "consent": false
 } satisfies Activation;
 
 export const secrets = {

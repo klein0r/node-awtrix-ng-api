@@ -181,6 +181,13 @@ describe('OAuth and voice writes', () => {
     expect(mock.requests).toHaveLength(1);
   });
 
+  it('sets and removes a custom wake word cutoff (1.3.0)', async () => {
+    await client.voice.update({ wakeCutoff: 0.55 });
+    expectRequest('POST', '/api/v1/voice', { wakeCutoff: 0.55 });
+    await client.voice.update({ wakeCutoff: null });
+    expectRequest('POST', '/api/v1/voice', { wakeCutoff: null });
+  });
+
   it('starts the assistant with the web UI headers (1.2.3)', async () => {
     await client.voice.start();
     expectRequest('POST', '/api/v1/voice/start');

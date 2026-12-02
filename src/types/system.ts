@@ -5,11 +5,13 @@ export type PanelStart = 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight';
 export type PanelWiring = 'rows' | 'columns';
 export type PanelColorOrder = 'rgb' | 'rbg' | 'grb' | 'gbr' | 'brg' | 'bgr';
 
-/** The three secrets. Omitted on read unless explicitly requested; `""` on write keeps them. */
+/** The secrets. Omitted on read unless explicitly requested; `""` on write keeps them. */
 export interface SystemSecrets {
   wifiPass: string;
   mqttPass: string;
   authPass: string;
+  /** ESP32 only (1.3.0+): the 64 hex digits from pairing with the script host. Applies after a reboot. */
+  scriptHostKey?: string;
 }
 
 /**
@@ -130,6 +132,11 @@ export interface SystemConfig {
   debugMode: boolean;
   /** Applies after a reboot. */
   scriptingEnabled: boolean;
+  /**
+   * ESP32 (1.3.0+): `host` or `host:port` of the script host that runs this clock's scripts; `""`
+   * runs them on the clock. Needs `scriptHostKey`. Applies after a reboot. A TC002 sends it too.
+   */
+  scriptHost?: string;
 
   /* --- GPIO map (-1 = disabled; absent on fixed hardware such as the TC002) --- */
   pinMatrix?: number;
@@ -433,6 +440,12 @@ export interface VoiceUpdate {
   wakeWord?: boolean;
   /** `low` (fewer false starts), `normal` (default) or `high` (1.2.3+). */
   wakeSensitivity?: WakeSensitivity;
+  /**
+   * `0.3..0.99`: how sure the clock must be that it heard "Hey AWTRIX". Replaces
+   * `wakeSensitivity` while set; lower hears from further away and starts by mistake more
+   * often. `null` removes it (1.3.0+).
+   */
+  wakeCutoff?: number | null;
   /** Home Assistant origin, e.g. `http://homeassistant.local:8123`, at most 512 characters. Send the token again after changing it. */
   url?: string;
   /** Assist pipeline ID, at most 128 characters; `""` for the default. */
@@ -457,6 +470,8 @@ export interface VoiceState {
     wakeWord?: boolean;
     /** How easily the clock hears the wake word (1.2.3+). */
     wakeSensitivity?: LooseString<WakeSensitivity>;
+    /** How sure the clock must be that it heard the wake word, `0.3..0.99`; replaces `wakeSensitivity` while set. `null` when not set (1.3.0+). */
+    wakeCutoff?: number | null;
     /** Who answers: `off`, `ha` or `app:<name>` (1.2.3+). */
     assistant?: VoiceAssistant;
     /** Home Assistant address; `""` when none is set. */
@@ -471,7 +486,8 @@ export interface VoiceState {
   /** With `ha` the connection state; with an app `ready` or `error`; with `off`, `offline`. */
   state: LooseString<VoiceConnectionState>;
   /**
-   * What stops the assistant now (e.g. `tokenRejected`, `appMissing`, `appOff`, `appBroken`);
+   * What stops the assistant now (e.g. `tokenRejected`, `appMissing`, `appOff`, `appBroken`,
+   * since 1.3.0 `microphoneFailed` while the wake word has lost the microphone);
    * `""` when nothing does. Before 1.2.3: why the last attempt failed.
    */
   error: string;

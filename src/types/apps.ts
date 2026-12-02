@@ -1,4 +1,4 @@
-import type { AppName } from './common.js';
+import type { AppName, LooseString } from './common.js';
 import type { Weekday, WeekdayBarUpdate } from './settings.js';
 
 export type AppOrigin = 'builtin' | 'pushed' | 'script' | 'module';
@@ -325,3 +325,24 @@ export type SharedValue =
   | (SharedValueBase & { type: 'real'; value: number | null })
   | (SharedValueBase & { type: 'bool'; value: boolean })
   | (SharedValueBase & { type: 'string'; value: string });
+
+/** A script host that offered itself on the network in the last 90 seconds. */
+export interface ScriptHostOffer {
+  name: string;
+  address: string;
+  port: number;
+}
+
+/** `GET /api/v1/scripthost` - whether the scripts run on a script host (ESP32, 1.3.0+). */
+export interface ScriptHostState {
+  /** `off`: scripts run on the clock; `remote`: on the script host in `host`. */
+  mode: LooseString<'off' | 'remote'>;
+  /** The `scriptHost` setting; `""` when off. */
+  host: string;
+  /** `resolving` looks up the host; `down`: no answer for 3 seconds. */
+  link: LooseString<'off' | 'resolving' | 'notFound' | 'down' | 'up'>;
+  /** The pairing key; only from `scripts.getHostWithSecrets()` while `mode` is `remote`. */
+  key?: string;
+  /** At most four. */
+  offers: ScriptHostOffer[];
+}

@@ -4,6 +4,7 @@ import type {
   ScriptConfig,
   ScriptConfigUpdate,
   ScriptData,
+  ScriptHostState,
   ScriptDataUpdate,
   ScriptSoundList,
   ScriptWriteResult,
@@ -160,5 +161,19 @@ export class ScriptsApi extends ApiModule {
   /** `GET /api/v1/scripts/shared` - what scripts have published to each other (volatile). */
   async getShared(options?: RequestOptions): Promise<SharedValue[]> {
     return this.json(this.read('/api/v1/scripts/shared', options));
+  }
+
+  /**
+   * `GET /api/v1/scripthost` (ESP32, 1.3.0+) - whether this clock's scripts run on a script
+   * host, the link to it and the hosts heard lately. `404` on a TC002. On a paired clock, reading
+   * a script's source, settings or data answers `409 scriptsOnHost`; ask the script host.
+   */
+  async getHost(options?: RequestOptions): Promise<ScriptHostState> {
+    return this.json(this.read('/api/v1/scripthost', options));
+  }
+
+  /** `GET /api/v1/scripthost?secrets=1` - as {@link getHost}, plus the pairing `key` on a paired clock. */
+  async getHostWithSecrets(options?: RequestOptions): Promise<ScriptHostState> {
+    return this.json(this.read('/api/v1/scripthost', options, { secrets: 1 }));
   }
 }

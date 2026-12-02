@@ -15,11 +15,11 @@ Requires Node.js 22 or newer.
 | | Version |
 |---|---|
 | AWTRIX NG HTTP API | v1 |
-| AWTRIX NG firmware | built against 1.2.3 for the Ulanzi TC002, ESP32 (incl. TC001) and ESP32-S3; verified on a TC002 and a TC001 running 1.2.3 |
+| AWTRIX NG firmware | built against 1.3.0 for the Ulanzi TC002, ESP32 (incl. TC001) and ESP32-S3; verified on a TC002 running 1.3.0 and a TC001 running 1.2.3 |
 
 Since 1.2.0 the [AWTRIX NG documentation](https://blueforcer.github.io/awtrix-ng/) is split per device: [TC002](https://blueforcer.github.io/awtrix-ng/tc002/), [ESP32](https://blueforcer.github.io/awtrix-ng/esp32/) and [ESP32-S3](https://blueforcer.github.io/awtrix-ng/esp32-s3/). The library covers all of them. Fields only one kind of device has are optional in the types, and routes a device does not have answer `404`. Sound, notification sounds, sound settings and the gamepad use the 1.2.0 format. **Firmware before 1.2.0 is not supported for these parts**; use 0.2.x for firmware 1.1.x.
 
-Changes compared with firmware 1.1.x and library 0.2.x (see the 1.2.3 release notes for the [TC002](https://blueforcer.github.io/awtrix-ng/tc002/releases/1.2.3/), [ESP32](https://blueforcer.github.io/awtrix-ng/esp32/releases/1.2.3/) and [ESP32-S3](https://blueforcer.github.io/awtrix-ng/esp32-s3/releases/1.2.3/)):
+Changes compared with firmware 1.1.x and library 0.2.x (see the 1.2.3 release notes for the [TC002](https://blueforcer.github.io/awtrix-ng/tc002/releases/1.3.0/), [ESP32](https://blueforcer.github.io/awtrix-ng/esp32/releases/1.3.0/) and [ESP32-S3](https://blueforcer.github.io/awtrix-ng/esp32-s3/releases/1.3.0/)):
 
 - Sound: `audio.play()` takes a stored name, one sound object (`file`, `rtttl`, `song`, `speech`, `track` or `station`, plus `loop`) or a list of 1-4 alternatives. `audio.stop()` takes a group (`alert`, `app`, `radio`).
 - Notifications take the same sound in `sound`; `soundRtttl` and `soundLoop` are gone.
@@ -30,6 +30,7 @@ Changes compared with firmware 1.1.x and library 0.2.x (see the 1.2.3 release no
 - New: `audio.playClip()`, built-in app settings (`apps.getBuiltinConfig` / `updateBuiltinConfig`), MQTT over TLS, `files.renameIcon()`, OAuth sign-ins (`oauth`), `voice.update()` and `device.usbPower`.
 - New in 1.2.2: `apps.setEnabled(name, enabled)` switches one app on or off, `audio.renameMp3(from, to)`, `device.macAddress` and the TC002 setting `enlargeApps`.
 - New in 1.2.3 (TC002): the voice assistant can be Home Assistant or an app (`voice.update({ assistant: 'app:<name>' })`), with the "Hey AWTRIX" wake word (`wakeWord`, `wakeSensitivity`) and `voice.start()`; voice packs (`audio.getSpeechVoice`, `uploadVoicePack`, `removeVoicePack`); API keys of scripts (`secrets`); the "Help AWTRIX" answer (`system.getActivation` / `setActivation`); `hint` on script setting fields. The new `voice` fields are optional, so 1.2.2 answers still fit the types.
+- New in 1.3.0: `wakeCutoff` (0.3-0.99, `null` removes it) for the wake word on the TC002; on ESP32 boards the script host: `scripts.getHost()` / `getHostWithSecrets()`, the system fields `scriptHost` and `scriptHostKey` (a secret), and `409 scriptsOnHost` for script reads on a paired clock.
 - Indicators: a command without `blinkMs` or `fadeMs` gives a steady light; send them with every command that should blink or fade.
 
 Also part of the TC002 firmware: region layouts (`layout`), data URL icons, fonts from `capabilities.fonts`, script data and sounds, Home Assistant Voice status and TC002 update packages (`.awup`).
@@ -41,7 +42,7 @@ You can read the versions at runtime:
 ```ts
 import { AWTRIX_FIRMWARE_VERSION } from 'awtrix-ng-api';
 
-const deviceVersion = await awtrix.device.version(); // e.g. "1.1.2"
+const deviceVersion = await awtrix.device.version(); // e.g. "1.3.0"
 console.log(`device runs ${deviceVersion}, client built against ${AWTRIX_FIRMWARE_VERSION}`);
 ```
 
@@ -110,7 +111,7 @@ The client groups the routes into namespaces. All methods return promises.
 | `settings` | `get`, `update`, `setBrightness`, `reset` | `/api/v1/settings` |
 | `display` | `get`, `update`, `setPower`, `setOverlay`, `clearOverlay`, `setMoodlight`, `disableMoodlight`, `getScreen` | `/api/v1/display` |
 | `apps` | `list`, `switchTo`, `next`, `previous`, `setOrder`, `disable`, `setEnabled`, `push`, `delete`, `getBuiltinConfig`, `updateBuiltinConfig` | `/api/v1/apps`, `/api/v1/apps/builtin/{name}/config` |
-| `scripts` | `getSource`, `install`, `updateIfUnchanged`, `delete`, `getConfig`, `updateConfig`, `getData`, `updateData`, `listSounds`, `uploadSound`, `deleteSound`, `deleteAllSounds`, `getShared` | `/api/v1/apps/script`, `/api/v1/apps/{name}/config`, `/api/v1/apps/{name}/data`, `/api/v1/scripts/shared` |
+| `scripts` | `getSource`, `install`, `updateIfUnchanged`, `delete`, `getConfig`, `updateConfig`, `getData`, `updateData`, `listSounds`, `uploadSound`, `deleteSound`, `deleteAllSounds`, `getShared`, `getHost`, `getHostWithSecrets` | `/api/v1/apps/script`, `/api/v1/apps/{name}/config`, `/api/v1/apps/{name}/data`, `/api/v1/scripts/shared`, `/api/v1/scripthost` (ESP32) |
 | `notifications` | `send`, `dismiss`, `dismissByName` | `/api/v1/notifications` |
 | `indicators` | `set`, `clear` | `/api/v1/indicators/{1-3}` |
 | `audio` | `getState`, `play`, `playFile`, `playRtttl`, `playSong`, `speak`, `playTrack`, `playStation`, `playClip`, `stop`, `listMelodies`, `saveMelody`, `deleteMelody`, `listMp3`, `uploadMp3`, `renameMp3`, `deleteMp3`, `getStations`, `setStations`, `getSpeechVoice`, `uploadVoicePack`, `removeVoicePack` | `/api/v1/audio`, `/api/v1/speech/voice` (TC002) |
