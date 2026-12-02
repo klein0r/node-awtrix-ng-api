@@ -19,7 +19,7 @@ Requires Node.js 22 or newer.
 
 Since 1.2.0 the [AWTRIX NG documentation](https://blueforcer.github.io/awtrix-ng/) is split per device: [TC002](https://blueforcer.github.io/awtrix-ng/tc002/), [ESP32](https://blueforcer.github.io/awtrix-ng/esp32/) and [ESP32-S3](https://blueforcer.github.io/awtrix-ng/esp32-s3/). The library covers all of them. Fields only one kind of device has are optional in the types, and routes a device does not have answer `404`. Sound, notification sounds, sound settings and the gamepad use the 1.2.0 format. **Firmware before 1.2.0 is not supported for these parts**; use 0.2.x for firmware 1.1.x.
 
-Changes compared with firmware 1.1.x and library 0.2.x (see the 1.2.3 release notes for the [TC002](https://blueforcer.github.io/awtrix-ng/tc002/releases/1.3.0/), [ESP32](https://blueforcer.github.io/awtrix-ng/esp32/releases/1.3.0/) and [ESP32-S3](https://blueforcer.github.io/awtrix-ng/esp32-s3/releases/1.3.0/)):
+Changes compared with firmware 1.1.x and library 0.2.x (see the firmware release notes for the [TC002](https://blueforcer.github.io/awtrix-ng/tc002/releases/), [ESP32](https://blueforcer.github.io/awtrix-ng/esp32/releases/) and [ESP32-S3](https://blueforcer.github.io/awtrix-ng/esp32-s3/releases/)):
 
 - Sound: `audio.play()` takes a stored name, one sound object (`file`, `rtttl`, `song`, `speech`, `track` or `station`, plus `loop`) or a list of 1-4 alternatives. `audio.stop()` takes a group (`alert`, `app`, `radio`).
 - Notifications take the same sound in `sound`; `soundRtttl` and `soundLoop` are gone.
@@ -33,7 +33,7 @@ Changes compared with firmware 1.1.x and library 0.2.x (see the 1.2.3 release no
 - New in 1.3.0: `wakeCutoff` (0.3-0.99, `null` removes it) for the wake word on the TC002; on ESP32 boards the script host: `scripts.getHost()` / `getHostWithSecrets()`, the system fields `scriptHost` and `scriptHostKey` (a secret), and `409 scriptsOnHost` for script reads on a paired clock.
 - Indicators: a command without `blinkMs` or `fadeMs` gives a steady light; send them with every command that should blink or fade.
 
-Also part of the TC002 firmware: region layouts (`layout`), data URL icons, fonts from `capabilities.fonts`, script data and sounds, Home Assistant Voice status and TC002 update packages (`.awup`).
+Also part of the TC002 firmware: region layouts (`layout`), data URL icons, fonts from `capabilities.fonts`, script data and sounds, voice assistant status and TC002 update packages (`.awup`).
 
 On fixed hardware such as the TC002, `system.get()` omits the panel and pin fields, so they are optional in `SystemConfig`. The OAuth, voice and API key write routes accept requests only as the device's own web UI sends them; the client adds the documented `X-Awtrix-OAuth` / `X-Awtrix-Voice` / `X-Awtrix-Secret` and `Origin` headers.
 
