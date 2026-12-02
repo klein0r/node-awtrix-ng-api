@@ -1,12 +1,12 @@
 /**
- * Real responses of an Ulanzi TC001 (ESP32) running AWTRIX NG 1.2.3, recorded 2026-11-26
+ * Real responses of an Ulanzi TC001 (ESP32) running AWTRIX NG 1.3.0, recorded 2026-12-02
  * (network names, addresses and device IDs replaced). `satisfies` makes the typecheck fail
  * when the types drift from what the device sends, including unknown fields.
  */
-import type { AppInfo, AudioState, BuiltinAppConfig, Capabilities, DeviceState, DisplayState, MelodyList, Mp3List, Settings, SystemConfig } from '../../src/index.js';
+import type { AppInfo, AudioState, BuiltinAppConfig, Capabilities, DeviceState, DisplayState, MelodyList, Mp3List, ScriptHostState, Settings, SystemConfig } from '../../src/index.js';
 
 export const device = {
-  "version": "1.2.3",
+  "version": "1.3.0",
   "uid": "a4cf120b3c7e",
   "boardType": "awtrixng",
   "soc": "esp32",
@@ -14,27 +14,27 @@ export const device = {
   "ipAddress": "192.168.1.60",
   "macAddress": "A4:CF:12:0B:3C:7E",
   "hostname": "awtrixng-0b3c7e",
-  "wifiRssi": -84,
-  "uptimeSeconds": 22,
-  "freeHeapBytes": 125080,
-  "minFreeHeapBytes": 107832,
+  "wifiRssi": -51,
+  "uptimeSeconds": 27,
+  "freeHeapBytes": 121632,
+  "minFreeHeapBytes": 89480,
   "largestFreeBlockBytes": 102400,
   "scriptingRunning": true,
   "scriptHeapPool": "internal",
   "scriptHeapBudgetBytes": 98304,
   "resetReason": "software",
   "fps": 42,
-  "brightness": 80,
-  "lightLevel": 69.4,
-  "ldrRaw": 2841,
-  "batteryPercent": 82,
-  "batteryVoltage": 4.04,
-  "batteryPinMillivolts": 2256,
+  "brightness": 69,
+  "lightLevel": 59.3,
+  "ldrRaw": 2429,
+  "batteryPercent": 31,
+  "batteryVoltage": 3.78,
+  "batteryPinMillivolts": 2109,
   "lowBattery": false,
-  "temperature": 10.1,
-  "humidity": 31.4,
+  "temperature": 6.7,
+  "humidity": 35.7,
   "matrixPower": true,
-  "currentApp": "Battery",
+  "currentApp": "YouTube",
   "indicators": [
     {
       "on": false,
@@ -162,7 +162,7 @@ export const settings = {
 
 export const display = {
   "power": true,
-  "brightness": 80,
+  "brightness": 69,
   "overlay": null,
   "overlaySettings": {
     "speed": 1,
@@ -561,6 +561,7 @@ export const system = {
   "tempDecimals": 0,
   "debugMode": false,
   "scriptingEnabled": true,
+  "scriptHost": "",
   "pinMatrix": 32,
   "pinBtnLeft": 26,
   "pinBtnSelect": 27,
@@ -624,6 +625,13 @@ export const melodies = {
   "usedBytes": 49152,
   "totalBytes": 524288
 } satisfies MelodyList;
+
+export const scriptHost = {
+  "mode": "off",
+  "host": "",
+  "link": "off",
+  "offers": []
+} satisfies ScriptHostState;
 
 export const timeConfig = {
   "name": "Time",

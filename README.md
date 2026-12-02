@@ -15,7 +15,7 @@ Requires Node.js 22 or newer.
 | | Version |
 |---|---|
 | AWTRIX NG HTTP API | v1 |
-| AWTRIX NG firmware | built against 1.3.0 for the Ulanzi TC002, ESP32 (incl. TC001) and ESP32-S3; verified on a TC002 running 1.3.0 and a TC001 running 1.2.3 |
+| AWTRIX NG firmware | built against 1.3.0 for the Ulanzi TC002, ESP32 (incl. TC001) and ESP32-S3; verified on a TC002 and a TC001 running 1.3.0 |
 
 Since 1.2.0 the [AWTRIX NG documentation](https://blueforcer.github.io/awtrix-ng/) is split per device: [TC002](https://blueforcer.github.io/awtrix-ng/tc002/), [ESP32](https://blueforcer.github.io/awtrix-ng/esp32/) and [ESP32-S3](https://blueforcer.github.io/awtrix-ng/esp32-s3/). The library covers all of them. Fields only one kind of device has are optional in the types, and routes a device does not have answer `404`. Sound, notification sounds, sound settings and the gamepad use the 1.2.0 format. **Firmware before 1.2.0 is not supported for these parts**; use 0.2.x for firmware 1.1.x.
 
